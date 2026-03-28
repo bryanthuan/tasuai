@@ -124,9 +124,10 @@ export interface Config {
     footer: FooterSelect<false> | FooterSelect<true>;
   };
   locale: 'en' | 'vi';
-  user: User & {
-    collection: 'users';
+  widgets: {
+    collections: CollectionsWidget;
   };
+  user: User;
   jobs: {
     tasks: {
       schedulePublish: TaskSchedulePublish;
@@ -202,7 +203,7 @@ export interface Page {
        */
       bgAttachment?: ('scroll' | 'fixed') | null;
       /**
-       * Show the block on mobile devices. Default is true.
+       * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
        */
       showOnMobile?: boolean | null;
       /**
@@ -499,6 +500,7 @@ export interface User {
       }[]
     | null;
   password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -543,7 +545,7 @@ export interface CallToActionBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -649,7 +651,7 @@ export interface ContentBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -757,7 +759,7 @@ export interface MediaBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -821,7 +823,7 @@ export interface ArchiveBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -924,7 +926,7 @@ export interface FormBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -1183,7 +1185,7 @@ export interface FeatureBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -1268,7 +1270,7 @@ export interface MediaContentBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -1391,7 +1393,7 @@ export interface MapsBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -1472,7 +1474,7 @@ export interface CarouselBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -1609,7 +1611,7 @@ export interface IListBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -3307,6 +3309,16 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "collections_widget".
+ */
+export interface CollectionsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TaskSchedulePublish".
  */
 export interface TaskSchedulePublish {
@@ -3370,7 +3382,7 @@ export interface BannerBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**
@@ -3449,7 +3461,7 @@ export interface CodeBlock {
      */
     bgAttachment?: ('scroll' | 'fixed') | null;
     /**
-     * Show the block on mobile devices. Default is true.
+     * Show the background image on mobile devices. When unchecked, the background image will be hidden on mobile. Default is true.
      */
     showOnMobile?: boolean | null;
     /**

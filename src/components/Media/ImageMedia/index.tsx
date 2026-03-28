@@ -56,6 +56,10 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
       .map(([, value]) => `(max-width: ${value}px) ${value * 2}w`)
       .join(', ')
 
+  if (typeof src === 'string' && !src.trim()) {
+    return null
+  }
+
   return (
     <picture className={cn(pictureClassName)}>
       <NextImage
